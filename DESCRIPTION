@@ -1,34 +1,56 @@
 Package: prozor
 Type: Package
 Title: Minimal Protein Set Explaining Peptide Spectrum Matches
-Version: 0.3.1
-Authors@R: c(person("Witold", "Wolski",
-        email = c("wewolski@gmail.com"),
+Version: 0.5.0
+Authors@R: c(
+    person("Witold", "Wolski",
+        email = "wewolski@gmail.com",
         role = c("aut", "cre"),
-        comment = c(ORCID = "0000-0002-6468-120X")))
-Description: Determine minimal protein set explaining
-    peptide spectrum matches. Utility functions for creating fasta amino acid databases with decoys and contaminants.
-    Peptide false discovery rate estimation for target decoy search results on psm, precursor, peptide and protein
-    level. Computing dynamic swath window sizes based on MS1 or MS2 signal distributions.
+        comment = c(ORCID = "0000-0002-6468-120X")),
+    person("Jonas", "Grossmann",
+        role = "ctb",
+        comment = c(ORCID = "0000-0002-6899-9020")),
+    person("Functional Genomics Center Zurich",
+        role = "fnd",
+        comment = c(ROR = "04tgr1802")),
+    person("University of Zurich",
+        role = "cph",
+        comment = c(ROR = "02crff812")))
+Description: Determine the minimal set of proteins that explains the peptide
+    spectrum matches (PSMs) of a mass spectrometry experiment, using a greedy
+    parsimony algorithm. Annotate peptides with the proteins they match in
+    'FASTA' sequence databases, and create 'FASTA' databases with reversed
+    decoy sequences and contaminant proteins. Compute and plot the coverage
+    of protein sequences by the matched peptides. Estimate the false discovery
+    rate (FDR) of target-decoy search results at the PSM, precursor, peptide
+    and protein level, following Elias and Gygi (2007) <doi:10.1038/nmeth1019>
+    and Käll et al. (2008) <doi:10.1021/pr700600n>. Compute variable precursor
+    isolation windows for data-independent acquisition (DIA) from the
+    distribution of precursor (MS1) masses.
 License: GPL-3
-Imports: AhoCorasickTrie, docopt, Matrix, methods, purrr, readr, rlang,
-        seqinr, stringr, dplyr
-Suggests: knitr, rmarkdown,
-URL: https://github.com/protviz/prozor
-BugReports: https://github.com/protviz/prozor/issues
-Repository: CRAN
-RoxygenNote: 7.1.2
-Depends: R (>= 3.1.0)
+Copyright: See file COPYRIGHTS
+Encoding: UTF-8
+Language: en-US
+Imports: AhoCorasickTrie, ggplot2, graphics, R6, stats, utils
+Suggests: altdoc, docopt, dplyr (>= 1.1.0), knitr, rmarkdown, testthat
+        (>= 3.2.0), withr
+URL: https://prolfqua.github.io/prozor/,
+        https://github.com/prolfqua/prozor
+BugReports: https://github.com/prolfqua/prozor/issues
+Depends: R (>= 4.4.0)
 VignetteBuilder: knitr
-Collate: 'annotatePeptides.R' 'readjustWindow.R' 'cdsw.R'
-        'computeFDR.R' 'createDecoyDB.R' 'create_fgcz_fasta_db.R'
-        'greedy.R' 'hello.R' 'loadContaminantsFasta.R'
-        'prepareMatrix.R' 'readFasta.R' 'removeSignalPeptides.R'
-        'reverseSeq.R' 'writeFasta.R' 'zzz.R'
-biocViews: Software, MassSpectrometry, Proteomics,
-        ExperimentHubSoftware,
+LazyData: true
+LazyDataCompression: xz
+Config/roxygen2/version: 8.1.1
+Config/testthat/edition: 3
 NeedsCompilation: no
-Packaged: 2021-12-07 11:48:58 UTC; wolski
-Author: Witold Wolski [aut, cre] (<https://orcid.org/0000-0002-6468-120X>)
+Packaged: 2026-11-25 18:39:37 UTC; wolski
+Author: Witold Wolski [aut, cre] (ORCID:
+    <https://orcid.org/0000-0002-6468-120X>),
+  Jonas Grossmann [ctb] (ORCID: <https://orcid.org/0000-0002-6899-9020>),
+  Functional Genomics Center Zurich [fnd] (ROR:
+    <https://ror.org/04tgr1802>),
+  University of Zurich [cph] (ROR: <https://ror.org/02crff812>)
 Maintainer: Witold Wolski <wewolski@gmail.com>
-Date/Publication: 2021-12-07 16:20:02 UTC
+Repository: CRAN
+Date/Publication: 2026-11-26 08:20:16 UTC

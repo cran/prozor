@@ -1,0 +1,129 @@
+## ----setup, include=FALSE-----------------------------------------------------
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE
+)
+
+## ----fig.width=6, fig.height=4------------------------------------------------
+library(dplyr)
+library(prozor)
+library(ggplot2)
+
+data(bcd)
+bcd |>
+  mutate(hit = if_else(grepl("^REV_", protein), "decoy", "target")) |>
+  ggplot(aes(x = -log10(e.value), y = sp_score, colour = hit)) +
+  geom_point(alpha = 0.3, size = 0.8) +
+  scale_colour_manual(values = c(target = "#0072B2", decoy = "#D55E00")) +
+  labs(x = "-log10(E-value)", y = "Sp score", colour = NULL)
+bcd |>
+  select(scan, plain_peptide, protein, e.value, sp_score) |>
+  head() |>
+  knitr::kable()
+
+## -----------------------------------------------------------------------------
+summarize_level <- function(
+  data,
+  level = "psm",
+  score = "e.value",
+  protein = "protein",
+  q_value = 0.01,
+  decoy = "^REV_"
+) {
+  fdr <- TargetDecoyFDR$new(data[[score]], decoy_hit = grepl(decoy, data[[protein]]), larger_better = FALSE)
+  cutoff <- fdr$score_at(q_value = q_value, method = "fdr_simple")
+
+  filtered <- filter(data, .data[[score]] <= .env$cutoff)
+  n_decoy <- sum(grepl(decoy, filtered[[protein]]))
+  n_confident <- nrow(filtered) - n_decoy
+
+  res <- data.frame(
+    n = nrow(data),
+    n_confident = n_confident,
+    n_decoy = n_decoy,
+    fdr = n_decoy / n_confident,
+    assignment_rate = nrow(filtered) / nrow(data) * 100
+  )
+  colnames(res) <- paste(colnames(res), level, sep = "_")
+  res
+}
+
+## -----------------------------------------------------------------------------
+summarize_level(bcd)
+
+## -----------------------------------------------------------------------------
+peptide_level <- bcd |>
+  summarise(n = n(), min_e.value = min(e.value), .by = c(plain_peptide, protein))
+
+## -----------------------------------------------------------------------------
+table(peptide_level$n)
+summarize_level(peptide_level, score = "min_e.value", level = "peptides")
+
+## -----------------------------------------------------------------------------
+protein_level <- bcd |>
+  summarise(n = n(), min_e.value = min(e.value), .by = protein)
+
+## -----------------------------------------------------------------------------
+table(protein_level$n)
+summarize_level(protein_level, score = "min_e.value", level = "proteins")
+
+## -----------------------------------------------------------------------------
+score_cutoff <- function(
+  data,
+  score = "e.value",
+  larger_better = FALSE,
+  protein = "protein",
+  q_value = 0.01,
+  decoy = "^REV_"
+) {
+  fdr <- TargetDecoyFDR$new(data[[score]], decoy_hit = grepl(decoy, data[[protein]]), larger_better = larger_better)
+  fdr$score_at(q_value = q_value, method = "fdr_simple")
+}
+
+summarize_fdrs <- function(
+  data,
+  filtered,
+  psm_fdr_cutoff,
+  peptide = "plain_peptide",
+  protein = "protein",
+  decoy = "^REV_"
+) {
+  res <- list()
+  res$n_psm <- nrow(data)
+  res$psm_fdr_cutoff <- psm_fdr_cutoff
+  res$n_decoy_psm <- sum(grepl(decoy, filtered[[protein]]))
+  res$n_confident_psm <- nrow(filtered) - res$n_decoy_psm
+  res$fdr_psm <- res$n_decoy_psm / res$n_confident_psm
+
+  # peptide level FDR
+  filtered_peptides <- filtered |> select(all_of(c(peptide, protein))) |> distinct()
+  res$n_decoy_peptide <- sum(grepl(decoy, filtered_peptides[[protein]]))
+  res$n_confident_peptide <- nrow(filtered_peptides) - res$n_decoy_peptide
+  res$fdr_peptide <- res$n_decoy_peptide / res$n_confident_peptide
+
+  # protein level FDR
+  filtered_proteins <- filtered |> select(all_of(protein)) |> distinct()
+  res$n_decoy_protein <- sum(grepl(decoy, filtered_proteins[[protein]]))
+  res$n_confident_protein <- nrow(filtered_proteins) - res$n_decoy_protein
+  res$fdr_protein <- res$n_decoy_protein / res$n_confident_protein
+  data.frame(res)
+}
+
+## -----------------------------------------------------------------------------
+# psm level FDR
+psm_fdr_cutoff <- 0.01
+
+cutoff <- score_cutoff(bcd, score = "e.value", larger_better = FALSE, q_value = psm_fdr_cutoff)
+cutoff
+filtered <- filter(bcd, e.value <= cutoff)
+knitr::kable(summarize_fdrs(bcd, filtered, psm_fdr_cutoff))
+
+## -----------------------------------------------------------------------------
+# psm level FDR
+psm_fdr_cutoff <- 0.01
+
+cutoff <- score_cutoff(bcd, score = "sp_score", larger_better = TRUE, q_value = psm_fdr_cutoff)
+cutoff
+filtered <- filter(bcd, sp_score >= cutoff)
+knitr::kable(summarize_fdrs(bcd, filtered, psm_fdr_cutoff))
+

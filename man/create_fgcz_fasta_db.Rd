@@ -2,31 +2,63 @@
 % Please edit documentation in R/create_fgcz_fasta_db.R
 \name{create_fgcz_fasta_db}
 \alias{create_fgcz_fasta_db}
-\title{create fasta db from one or more fasta files}
+\title{Create an FGCZ FASTA database from a directory of FASTA files}
 \usage{
 create_fgcz_fasta_db(
-  databasedirectory,
-  useContaminants = loadContaminantsFasta2021(),
-  revLab = "REV_",
-  outputdir = NULL
+  database_dir,
+  output_dir,
+  contaminants = load_contaminants(),
+  rev_lab = "REV_",
+  make_summary = TRUE
 )
 }
 \arguments{
-\item{databasedirectory}{directory with fasta files}
+\item{database_dir}{Directory with the FASTA files and \code{annotation.txt}.}
 
-\item{useContaminants}{contaminants to add}
+\item{output_dir}{Existing directory the FASTA file is written to; must not be \code{database_dir}, where the next run
+would read the written database as targets.}
 
-\item{revLab}{reverse label}
+\item{contaminants}{Contaminant sequences to add, e.g. from \code{\link[=load_contaminants]{load_contaminants()}}, or \code{NULL} for none.}
 
-\item{outputdir}{output directory}
+\item{rev_lab}{Prefix of the reversed decoy sequences, or \code{NULL} for no decoys.}
+
+\item{make_summary}{If \code{TRUE}, append the sequence lengths and amino-acid counts of \code{\link[=make_fasta_summary]{make_fasta_summary()}} to
+the summary.}
 }
 \value{
-list list(resDB, filepath , summary, mcall, dbname)
+A list with the elements \code{fasta} (the sequences written), \code{file_path}, \code{summary} (text with the argument
+values, the file name and the number of sequences), \code{call} and \code{db_name}.
 }
 \description{
-create fasta db from one or more fasta files
+Reads all FASTA files in \code{database_dir} (\verb{*.fasta}, \verb{*.fa} or \verb{*.faa}, optionally gzipped), adds
+contaminants and decoys with \code{\link[=create_decoy_db]{create_decoy_db()}}, which drops duplicated entries, and writes the result to
+\code{output_dir} as \verb{<name>[_d]_<date>.fasta}, where \verb{_d} marks a database with decoys. The first line of
+\code{annotation.txt} in \code{database_dir} becomes the header of the dummy source entry.
+}
+\details{
+The whole database, decoys included, is held in memory. Peak memory grows linearly with the database, by about
+4 KB per written sequence or 6 to 7 times the size of the written file: 250,000 target proteins (500,000
+sequences with decoys, a 320 MB file) take 2.2 GB.
 }
 \examples{
-print("NO exmple since function also writes the fasta files")
-
+res <- create_fgcz_fasta_db(
+  system.file("p1000_db1_example", package = "prozor"),
+  output_dir = tempdir(),
+  make_summary = FALSE
+)
+basename(res$file_path)
+unlink(res$file_path)
 }
+\seealso{
+Other FASTA databases:
+\code{\link[=create_decoy_db]{create_decoy_db()}},
+\code{\link[=load_contaminants]{load_contaminants()}},
+\code{\link[=make_chain_id]{make_chain_id()}},
+\code{\link[=make_chain_id_uniprot]{make_chain_id_uniprot()}},
+\code{\link[=make_fasta_summary]{make_fasta_summary()}},
+\code{\link[=read_fasta]{read_fasta()}},
+\code{\link[=remove_signal_peptide]{remove_signal_peptide()}},
+\code{\link[=reverse_seq]{reverse_seq()}},
+\code{\link[=write_fasta]{write_fasta()}}
+}
+\concept{FASTA databases}

@@ -1,53 +1,70 @@
-## ----echo=FALSE---------------------------------------------------------------
+## -----------------------------------------------------------------------------
 library(prozor)
+library(ggplot2)
 
-
-## ----fig.retina=3-------------------------------------------------------------
+## -----------------------------------------------------------------------------
 data("masses")
-cdsw <- Cdsw(masses , nbins = 25, digits = 1)
-cdsw$plot()
+cdsw_const <- Cdsw$new(masses, n_bins = 25, method = "constant")
+cdsw_const
+cdsw_const$plot()
 
-
-## ---- results='markup'--------------------------------------------------------
-knitr::kable(cdsw$asTable())
-
-## -----------------------------------------------------------------------------
-constError <- cdsw$error()
+## ----results='markup'---------------------------------------------------------
+knitr::kable(cdsw_const$as_table())
 
 ## -----------------------------------------------------------------------------
-cdsw$quantile_breaks()
-
-## ----fig.retina=3, warning=FALSE----------------------------------------------
-cdsw$plot()
-
-## ---- results='markup'--------------------------------------------------------
-knitr::kable(cdsw$asTable())
+const_error <- cdsw_const$error()
 
 ## -----------------------------------------------------------------------------
-quantileError <- cdsw$error()
+cdsw_quantile <- Cdsw$new(masses, n_bins = 25, method = "quantile")
+cdsw_quantile
 
 ## -----------------------------------------------------------------------------
-knitr::kable(cdsw$optimizeWindows(maxbin = 10, plot = TRUE) )
+cdsw_quantile$plot()
 
-## ----fig.retina=3-------------------------------------------------------------
-cdsw$sampling_breaks(maxwindow = 100,plot = TRUE)
-
-## ----fig.retina=3-------------------------------------------------------------
-cdsw$plot()
-
-## ---- results='markup'--------------------------------------------------------
-knitr::kable(cdsw$asTable())
+## ----results='markup'---------------------------------------------------------
+knitr::kable(cdsw_quantile$as_table())
 
 ## -----------------------------------------------------------------------------
-knitr::kable(cdsw$optimizeWindows(maxbin = 10, plot = TRUE) )
+quantile_error <- cdsw_quantile$error()
+
+## ----fig.width=7, fig.height=4------------------------------------------------
+optimized <- cdsw_quantile$optimize_windows(min_count = 10)
+knitr::kable(optimized)
+plot_windows(optimized, masses)
 
 ## -----------------------------------------------------------------------------
-mixedError <- cdsw$error()
+cdsw_mixed <- Cdsw$new(masses, n_bins = 25, method = "mixture", max_window = 100)
+cdsw_mixed
+cdsw_mixed$plot_breaks()
 
-## ----fig.retina=3-------------------------------------------------------------
-barplot(c(const = constError$score1, quantile = quantileError$score1, mixed = mixedError$score1),ylab = "Manhattan distance")
-barplot(c(const = constError$score2, quantile = quantileError$score2, mixed = mixedError$score2),ylab = "Euclidean distance")
+## -----------------------------------------------------------------------------
+cdsw_mixed$plot()
 
+## ----results='markup'---------------------------------------------------------
+knitr::kable(cdsw_mixed$as_table())
+
+## ----fig.width=7, fig.height=4------------------------------------------------
+optimized <- cdsw_mixed$optimize_windows(min_count = 10)
+knitr::kable(optimized)
+plot_windows(optimized, masses)
+
+## -----------------------------------------------------------------------------
+mixed_error <- cdsw_mixed$error()
+
+## ----fig.width=6, fig.height=3------------------------------------------------
+errors <- data.frame(
+  method = factor(rep(c("constant", "quantile", "mixture"), 2), levels = c("constant", "quantile", "mixture")),
+  metric = rep(c("Manhattan distance", "Euclidean distance"), each = 3),
+  value = c(
+    const_error$manhattan, quantile_error$manhattan, mixed_error$manhattan,
+    const_error$euclidean, quantile_error$euclidean, mixed_error$euclidean
+  )
+)
+ggplot(errors, aes(x = method, y = value)) +
+  geom_col(fill = "#0072B2") +
+  geom_text(aes(label = signif(value, 2)), vjust = -0.3, size = 3) +
+  facet_wrap(~metric, scales = "free_y") +
+  labs(x = NULL, y = "deviation from equal counts")
 
 ## ----sessionInfo, echo=FALSE--------------------------------------------------
 sessionInfo()

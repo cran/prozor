@@ -12,92 +12,108 @@
 
 <meta name="author" content="Witek Wolski" />
 
-<meta name="date" content="2021-12-07" />
+<meta name="date" content="2026-11-25" />
 
 <title>Creating Target Decoy Databases</title>
 
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
 
 <style type="text/css">
-  code{white-space: pre-wrap;}
-  span.smallcaps{font-variant: small-caps;}
-  span.underline{text-decoration: underline;}
-  div.column{display: inline-block; vertical-align: top; width: 50%;}
-  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-  ul.task-list{list-style: none;}
-    </style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
 
 
 <style type="text/css">
-  code {
-    white-space: pre;
-  }
-  .sourceCode {
-    overflow: visible;
-  }
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
 </style>
 <style type="text/css" data-origin="pandoc">
-a.sourceLine { display: inline-block; line-height: 1.25; }
-a.sourceLine { pointer-events: none; color: inherit; text-decoration: inherit; }
-a.sourceLine:empty { height: 1.2em; }
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
-code.sourceCode { white-space: pre; position: relative; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
 div.sourceCode { margin: 1em 0; }
 pre.sourceCode { margin: 0; }
 @media screen {
 div.sourceCode { overflow: auto; }
 }
 @media print {
-code.sourceCode { white-space: pre-wrap; }
-a.sourceLine { text-indent: -1em; padding-left: 1em; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
 }
-pre.numberSource a.sourceLine
-  { position: relative; left: -4em; }
-pre.numberSource a.sourceLine::before
-  { content: attr(title);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; pointer-events: all; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-    color: #aaaaaa;
-  }
-pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
 div.sourceCode
-  {  }
+{ }
 @media screen {
-a.sourceLine::before { text-decoration: underline; }
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-code span.al { color: #ff0000; font-weight: bold; } /* Alert */
-code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
-code span.at { color: #7d9029; } /* Attribute */
-code span.bn { color: #40a070; } /* BaseN */
-code span.bu { } /* BuiltIn */
-code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
-code span.ch { color: #4070a0; } /* Char */
-code span.cn { color: #880000; } /* Constant */
-code span.co { color: #60a0b0; font-style: italic; } /* Comment */
-code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
-code span.do { color: #ba2121; font-style: italic; } /* Documentation */
-code span.dt { color: #902000; } /* DataType */
-code span.dv { color: #40a070; } /* DecVal */
-code span.er { color: #ff0000; font-weight: bold; } /* Error */
-code span.ex { } /* Extension */
-code span.fl { color: #40a070; } /* Float */
-code span.fu { color: #06287e; } /* Function */
-code span.im { } /* Import */
-code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
-code span.kw { color: #007020; font-weight: bold; } /* Keyword */
-code span.op { color: #666666; } /* Operator */
-code span.ot { color: #007020; } /* Other */
-code span.pp { color: #bc7a00; } /* Preprocessor */
-code span.sc { color: #4070a0; } /* SpecialChar */
-code span.ss { color: #bb6688; } /* SpecialString */
-code span.st { color: #4070a0; } /* String */
-code span.va { color: #19177c; } /* Variable */
-code span.vs { color: #4070a0; } /* VerbatimString */
-code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
 </style>
 <script>
 // apply pandoc div.sourceCode style to pre.sourceCode instead
@@ -106,13 +122,20 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   for (var i = 0; i < sheets.length; i++) {
     if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
     try { var rules = sheets[i].cssRules; } catch (e) { continue; }
-    for (var j = 0; j < rules.length; j++) {
+    var j = 0;
+    while (j < rules.length) {
       var rule = rules[j];
       // check if there is a div.sourceCode rule
-      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") continue;
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
       var style = rule.style.cssText;
       // check if color or background-color is set
-      if (rule.style.color === '' && rule.style.backgroundColor === '') continue;
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
       // replace div.sourceCode by a pre.sourceCode rule
       sheets[i].deleteRule(j);
       sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
@@ -318,128 +341,160 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 <h1 class="title toc-ignore">Creating Target Decoy Databases</h1>
 <h4 class="author">Witek Wolski</h4>
-<h4 class="date">2021-12-07</h4>
+<h4 class="date">2026-11-25</h4>
 
 
 
-<p>Using the package prozor for creating standardized fasta. The package can be used to:</p>
-<pre><code> * merge several fasta files into a single fasta file
- * add reverse sequences to the fasta file.
- * add contaminants to the fasta file</code></pre>
+<p>Using the package prozor for creating standardized FASTA. The package
+can be used to:</p>
+<ul>
+<li>merge several FASTA files into a single FASTA file</li>
+<li>add reverse sequences to the FASTA file.</li>
+<li>add contaminants to the FASTA file</li>
+</ul>
 <div id="contaminants" class="section level1">
 <h1>Contaminants</h1>
-<p>This package provides two sets of typical contaminant proteins and peptides, one with and one without contaminants of human origin, which can be accessed by the functions <code>loadContaminantsFasta</code> and <code>loadContaminantsNoHumanFasta</code>. At the <a href="https://fgcz.ch/">FGCZ</a> we always are adding one of those two contaminant files to the database. To databases already containing human proteins, we will add the <code>ContaminantsNoHumanFasta</code>. The contaminants are easy to distinguish from other entries thanks to the <code>zz|FGCZCont</code> prefix.</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb2-1" title="1"><span class="kw">library</span>(prozor)</a>
-<a class="sourceLine" id="cb2-2" title="2"><span class="kw">head</span>(<span class="kw">names</span>(<span class="kw">loadContaminantsFasta2021</span>()))</a></code></pre></div>
+<p>This package provides several sets of typical contaminant proteins
+and peptides, which can be loaded with <code>load_contaminants()</code>;
+<code>no_human = TRUE</code> leaves out the contaminants of human
+origin. At the <a href="https://fgcz.ch/">FGCZ</a> we always are adding
+contaminants to the database. To databases already containing human
+proteins, we add the contaminants without the human ones. The
+contaminants are easy to distinguish from other entries thanks to the
+<code>zz|FGCZCont</code> prefix.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(prozor)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">names</span>(<span class="fu">load_contaminants</span>(<span class="st">&quot;fgcz2021&quot;</span>)))</span></code></pre></div>
 <pre><code>## [1] &quot;zz|fgczContaminants2021|&quot; &quot;zz|Y-FGCZCont00001|&quot;     
 ## [3] &quot;zz|Y-FGCZCont00002|&quot;      &quot;zz|Y-FGCZCont00003|&quot;     
 ## [5] &quot;zz|Y-FGCZCont00004|&quot;      &quot;zz|Y-FGCZCont00005|&quot;</code></pre>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb4-1" title="1"><span class="kw">length</span>(<span class="kw">loadContaminantsFasta2021</span>())</a></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">load_contaminants</span>(<span class="st">&quot;fgcz2021&quot;</span>))</span></code></pre></div>
 <pre><code>## [1] 499</code></pre>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb6-1" title="1"><span class="kw">length</span>(<span class="kw">loadContaminantsFasta2021</span>(<span class="dt">noHuman =</span> <span class="ot">TRUE</span>))</a></code></pre></div>
-<pre><code>## [1] 350</code></pre>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">load_contaminants</span>(<span class="st">&quot;fgcz2021&quot;</span>, <span class="at">no_human =</span> <span class="cn">TRUE</span>))</span></code></pre></div>
+<pre><code>## [1] 343</code></pre>
 </div>
 <div id="creating-a-fasta-protein-amino-acid-sequence-database-for-searching." class="section level1">
-<h1>Creating a fasta protein amino acid sequence database for searching.</h1>
-<p>To merge several <em>fasta</em> databases into a single file place them into a single folder and give the folder the name of the database. At the <a href="https://fgcz.ch/">FGCZ</a> the database name starts with the project number e.g. <code>p1000</code> a consecutive number e.g. <code>db1</code> and descriptive name <code>example,i.e.</code>p1000_db1_example`.</p>
-<p>Add to the folder also an annotation.txt file. The annotation file should contain a single line formatted like a <em>fasta</em> entry header with the following conent: <code>aa|p&lt;project_number&gt;_&lt;database_name&gt;|&lt;YYYYMMDD&gt; &lt;detailed_description&gt;</code>.</p>
-<p>Example : <code>AA|p1000_db1_example|20180119_Example https://github.com/protViz/prozor</code></p>
-<p>The package provides an example of such a folder with the fasta files. Based on this folder a database can be created.</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb8-1" title="1">databasedirectory =<span class="st"> </span><span class="kw">system.file</span>(<span class="st">&quot;p1000_db1_example&quot;</span>,<span class="dt">package =</span> <span class="st">&quot;prozor&quot;</span>)</a>
-<a class="sourceLine" id="cb8-2" title="2"><span class="co">#databasedirectory &lt;- file.path(find.package(&quot;prozor&quot;), &quot;p1000_db1_example&quot;)</span></a>
-<a class="sourceLine" id="cb8-3" title="3">dbname &lt;-<span class="st"> </span><span class="kw">basename</span>(databasedirectory)</a>
-<a class="sourceLine" id="cb8-4" title="4">fasta &lt;-<span class="st"> </span><span class="kw">grep</span>(<span class="st">&quot;fasta&quot;</span>, <span class="kw">dir</span>(databasedirectory),<span class="dt">value =</span> <span class="ot">TRUE</span>)</a>
-<a class="sourceLine" id="cb8-5" title="5">files1 &lt;-<span class="st"> </span><span class="kw">file.path</span>(databasedirectory,fasta)</a>
-<a class="sourceLine" id="cb8-6" title="6">annot &lt;-<span class="st"> </span><span class="kw">grep</span>(<span class="st">&quot;annotation&quot;</span>,<span class="kw">dir</span>(databasedirectory), <span class="dt">value =</span> <span class="ot">TRUE</span>)</a>
-<a class="sourceLine" id="cb8-7" title="7">annotation &lt;-<span class="st"> </span><span class="kw">readLines</span>(<span class="kw">file.path</span>(databasedirectory,annot))</a>
-<a class="sourceLine" id="cb8-8" title="8">annotation</a></code></pre></div>
-<pre><code>## [1] &quot;AA|p2569_db1_mouse_phosPXS|20171029_UNIPROT http://www.uniprot.org/proteomes/UP000000589&quot;</code></pre>
+<h1>Creating a FASTA protein amino acid sequence database for
+searching.</h1>
+<p>To merge several <em>FASTA</em> databases into a single file place
+them into a single folder and give the folder the name of the database.
+At the <a href="https://fgcz.ch/">FGCZ</a> the database name is the
+project number, e.g. <code>p1000</code>, a consecutive number,
+e.g. <code>db1</code>, and a descriptive name,
+e.g. <code>example</code>: <code>p1000_db1_example</code>.</p>
+<p>Add to the folder also an annotation.txt file. The annotation file
+should contain a single line formatted like a <em>FASTA</em> entry
+header with the following content:
+<code>aa|p&lt;project_number&gt;_&lt;database_name&gt;|&lt;YYYYMMDD&gt; &lt;detailed_description&gt;</code>.</p>
+<p>Example :
+<code>AA|p1000_db1_example|20180119_Example https://github.com/prolfqua/prozor</code></p>
+<p>The package provides an example of such a folder with the FASTA
+files. <code>create_fgcz_fasta_db()</code> reads the FASTA files in it
+(<code>*.fasta</code>, <code>*.fa</code> or <code>*.faa</code>,
+optionally gzipped) and the first line of <code>annotation.txt</code>;
+here we do the same step by step.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>database_dir <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;p1000_db1_example&quot;</span>, <span class="at">package =</span> <span class="st">&quot;prozor&quot;</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>files <span class="ot">&lt;-</span> <span class="fu">list.files</span>(database_dir, <span class="at">pattern =</span> <span class="st">&quot;</span><span class="sc">\\</span><span class="st">.(fasta|fa|faa)(</span><span class="sc">\\</span><span class="st">.gz)?$&quot;</span>, <span class="at">full.names =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="fu">basename</span>(files)</span></code></pre></div>
+<pre><code>## [1] &quot;Annotation_allSeq.fasta.gz&quot; &quot;Annotation_canSeq.fasta.gz&quot;</code></pre>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>annotation <span class="ot">&lt;-</span> <span class="fu">readLines</span>(<span class="fu">file.path</span>(database_dir, <span class="st">&quot;annotation.txt&quot;</span>))[<span class="dv">1</span>]</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>annotation</span></code></pre></div>
+<pre><code>## [1] &quot;AA|p1000_db1_example|20180118 Example: Homo sapiens UniProt entries (Swiss-Prot and TrEMBL, with isoforms) matched by the peptides of extdata/IDResults.txt.gz&quot;</code></pre>
 <div id="create-non-decoy-database" class="section level2">
 <h2>Create non decoy database</h2>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb10-1" title="1">resDB &lt;-<span class="st"> </span><span class="kw">createDecoyDB</span>(files1, <span class="dt">useContaminants =</span> <span class="kw">loadContaminantsFasta2021</span>(),</a>
-<a class="sourceLine" id="cb10-2" title="2">                       <span class="dt">annot =</span> annotation, <span class="dt">revLab =</span> <span class="ot">NULL</span>)</a></code></pre></div>
-<pre><code>## reading db :C:/Users/wolski/AppData/Local/Temp/RtmpMjltbO/Rinst9b83493886/prozor/p1000_db1_example/Annotation_allSeq.fasta.gz</code></pre>
-<pre><code>## reading db :C:/Users/wolski/AppData/Local/Temp/RtmpMjltbO/Rinst9b83493886/prozor/p1000_db1_example/Annotation_canSeq.fasta.gz</code></pre>
-<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb13-1" title="1"><span class="kw">length</span>(resDB)</a></code></pre></div>
-<pre><code>## [1] 1954</code></pre>
-<p>Based on the directory name we build the name of the fasta file adding the current date.</p>
-<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb15-1" title="1"><span class="kw">dirname</span>(databasedirectory)</a></code></pre></div>
-<pre><code>## [1] &quot;C:/Users/wolski/AppData/Local/Temp/RtmpMjltbO/Rinst9b83493886/prozor&quot;</code></pre>
-<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb17-1" title="1">xx &lt;-<span class="st"> </span><span class="kw">file.path</span>(<span class="kw">dirname</span>(databasedirectory), <span class="kw">paste</span>(dbname,<span class="st">&quot;_&quot;</span>,<span class="kw">format</span>(<span class="kw">Sys.time</span>(), <span class="st">&quot;%Y%m%d&quot;</span>),<span class="st">&quot;.fasta&quot;</span> ,<span class="dt">sep =</span> <span class="st">&quot;&quot;</span>))</a>
-<a class="sourceLine" id="cb17-2" title="2"><span class="kw">print</span>(xx)</a></code></pre></div>
-<pre><code>## [1] &quot;C:/Users/wolski/AppData/Local/Temp/RtmpMjltbO/Rinst9b83493886/prozor/p1000_db1_example_20211207.fasta&quot;</code></pre>
-<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb19-1" title="1"><span class="kw">writeFasta</span>(resDB, <span class="dt">file=</span>xx)</a></code></pre></div>
+<p><code>create_decoy_db()</code> puts a dummy entry, whose header is
+the annotation, first, followed by the sequences of the FASTA files and
+the contaminants. Of entries with the same name, only the first is
+kept.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>db <span class="ot">&lt;-</span> <span class="fu">create_decoy_db</span>(files, <span class="at">contaminants =</span> <span class="fu">load_contaminants</span>(<span class="st">&quot;fgcz2021&quot;</span>), <span class="at">rev_lab =</span> <span class="cn">NULL</span>, <span class="at">header =</span> annotation)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="fu">length</span>(db)</span></code></pre></div>
+<pre><code>## [1] 1572</code></pre>
+<p>Based on the directory name we build the name of the FASTA file
+adding the current date.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>db_file <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="fu">paste0</span>(<span class="fu">basename</span>(database_dir), <span class="st">&quot;_&quot;</span>, <span class="fu">format</span>(<span class="fu">Sys.time</span>(), <span class="st">&quot;%Y%m%d&quot;</span>), <span class="st">&quot;.fasta&quot;</span>))</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">basename</span>(db_file)</span></code></pre></div>
+<pre><code>## [1] &quot;p1000_db1_example_20261125.fasta&quot;</code></pre>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">write_fasta</span>(db, <span class="at">file =</span> db_file)</span></code></pre></div>
 </div>
 <div id="create-decoy-database" class="section level2">
 <h2>Create decoy database</h2>
-<p>To add a decoy database, using reverse sequences specify the <code>revLab</code> parameter in the <code>createDecoyDB</code> function. The resulting database will be twice as long as the non-decoy database.</p>
-<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb20-1" title="1">resDBDecoy &lt;-<span class="st"> </span><span class="kw">createDecoyDB</span>(files1,</a>
-<a class="sourceLine" id="cb20-2" title="2">                            <span class="dt">useContaminants =</span> <span class="kw">loadContaminantsFasta2021</span>(),</a>
-<a class="sourceLine" id="cb20-3" title="3">                            <span class="dt">annot =</span> annotation,</a>
-<a class="sourceLine" id="cb20-4" title="4">                            <span class="dt">revLab =</span> <span class="st">&quot;REV_&quot;</span>)</a></code></pre></div>
-<pre><code>## reading db :C:/Users/wolski/AppData/Local/Temp/RtmpMjltbO/Rinst9b83493886/prozor/p1000_db1_example/Annotation_allSeq.fasta.gz</code></pre>
-<pre><code>## reading db :C:/Users/wolski/AppData/Local/Temp/RtmpMjltbO/Rinst9b83493886/prozor/p1000_db1_example/Annotation_canSeq.fasta.gz</code></pre>
-<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb23-1" title="1">resDBDecoy[[<span class="kw">length</span>(resDBDecoy) <span class="op">-</span><span class="st"> </span><span class="dv">1</span>]]</a></code></pre></div>
-<pre><code>## [1] &quot;ADAFGLESLKQHAEAYDAFFADEDAAYKDVLPRFVPDSLLAKDSPLQLLGEKEGSLLETFYSNDFILPNSTWPGEFGSREKHAAGITHGGSLAVIDQDTLGMAKGFVDRLHDSGKTADPLRGEPPPEPKDERGPHFPVEPGGTVEVAVVGALQYFDAYSLIPFEAKLPELLRVAIDLGNNASHALEAPHKITGFPGGTKTGKDFTGASHWALRLMLPACRKEAIIGRLKKKAKEVAKQYDASVTPYSKGM&quot;
+<p>To add decoys, reversed sequences, specify the <code>rev_lab</code>
+parameter of <code>create_decoy_db()</code>. Apart from the dummy entry,
+the resulting database is twice as long as the non-decoy database. The
+names stay unique.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>db_decoy <span class="ot">&lt;-</span> <span class="fu">create_decoy_db</span>(files, <span class="at">contaminants =</span> <span class="fu">load_contaminants</span>(<span class="st">&quot;fgcz2021&quot;</span>), <span class="at">rev_lab =</span> <span class="st">&quot;REV_&quot;</span>, <span class="at">header =</span> annotation)</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>db_decoy[[<span class="fu">length</span>(db_decoy)]]</span></code></pre></div>
+<pre><code>## [1] &quot;ADAFGLESLKQHAEAYDAFFADEDAAYKDVLPRFVPDSLLAKDSPLQLLGEKEGSLLETFYSNDFILPNSTWPGEFGSREKHAAGITHGGSLAVIDQDTLGMAKGFVDRLHDSGKTADPLRGEPPPEPKDERGPHFPVEPGGTVEVAVVGALQYFDAYSLIPFEAKLPELLRVAIDLGNNASHALEAPHKITGFPGGTKTGKDFTGASHWALRLMLPACRKEAIFGRLKKKAKEVAKQYDASVTPYSKGM&quot;
 ## attr(,&quot;name&quot;)
-## [1] &quot;REV_zz|Y-FGCZCont00497|&quot;
+## [1] &quot;REV_zz|Y-FGCZCont00498|&quot;
 ## attr(,&quot;Annot&quot;)
-## [1] &quot;&gt;REV_zz|Y-FGCZCont00497|  tr|A0A445I1L0|A0A445I1L0_GLYSO L-ascorbate peroxidase OS=Glycine soja OX=3848 GN=D0Y65_029960 PE=3 SV=1&quot;
+## [1] &quot;&gt;REV_zz|Y-FGCZCont00498|  tr|Q43758|Q43758_SOYBN L-ascorbate peroxidase OS=Glycine max OX=3847 GN=apx1 PE=1 SV=1&quot;
 ## attr(,&quot;class&quot;)
 ## [1] &quot;SeqFastaAA&quot;</code></pre>
-<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb25-1" title="1"><span class="kw">length</span>(resDBDecoy)</a></code></pre></div>
-<pre><code>## [1] 3907</code></pre>
-<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb27-1" title="1"><span class="kw">sum</span>(<span class="kw">duplicated</span>(<span class="kw">names</span>(resDBDecoy)))</a></code></pre></div>
-<pre><code>## [1] 764</code></pre>
-<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb29-1" title="1"><span class="kw">sum</span>(<span class="kw">duplicated</span>(resDBDecoy))</a></code></pre></div>
-<pre><code>## [1] 764</code></pre>
-<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb31-1" title="1">dbname_decoy &lt;-<span class="st"> </span><span class="kw">unlist</span>(<span class="kw">strsplit</span>(dbname,<span class="st">&quot;_&quot;</span>))</a>
-<a class="sourceLine" id="cb31-2" title="2">dbname_decoy &lt;-<span class="st"> </span><span class="kw">paste</span>(<span class="kw">c</span>(dbname_decoy[<span class="dv">1</span>],<span class="st">&quot;d&quot;</span>,dbname_decoy[<span class="dv">2</span><span class="op">:</span><span class="kw">length</span>(dbname_decoy)]),<span class="dt">collapse =</span> <span class="st">&quot;_&quot;</span>)</a>
-<a class="sourceLine" id="cb31-3" title="3">dbname_decoy</a></code></pre></div>
-<pre><code>## [1] &quot;p1000_d_db1_example&quot;</code></pre>
-<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb33-1" title="1">xx &lt;-<span class="st"> </span><span class="kw">file.path</span>(<span class="kw">dirname</span>(databasedirectory), <span class="kw">paste</span>(dbname_decoy,<span class="st">&quot;_&quot;</span>,<span class="kw">format</span>(<span class="kw">Sys.time</span>(), <span class="st">&quot;%Y%m%d&quot;</span>),<span class="st">&quot;.fasta&quot;</span> ,<span class="dt">sep =</span> <span class="st">&quot;&quot;</span>))</a>
-<a class="sourceLine" id="cb33-2" title="2"><span class="kw">print</span>(xx)</a></code></pre></div>
-<pre><code>## [1] &quot;C:/Users/wolski/AppData/Local/Temp/RtmpMjltbO/Rinst9b83493886/prozor/p1000_d_db1_example_20211207.fasta&quot;</code></pre>
-<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb35-1" title="1"><span class="kw">writeFasta</span>(resDBDecoy, <span class="dt">file =</span> xx)</a></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">length</span>(db_decoy)</span></code></pre></div>
+<pre><code>## [1] 3143</code></pre>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="fu">anyDuplicated</span>(<span class="fu">names</span>(db_decoy))</span></code></pre></div>
+<pre><code>## [1] 0</code></pre>
+<p>The name of a database with decoys ends in <code>_d</code>.</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>db_decoy_file <span class="ot">&lt;-</span> <span class="fu">file.path</span>(</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>  <span class="fu">tempdir</span>(),</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>  <span class="fu">paste0</span>(<span class="fu">basename</span>(database_dir), <span class="st">&quot;_d_&quot;</span>, <span class="fu">format</span>(<span class="fu">Sys.time</span>(), <span class="st">&quot;%Y%m%d&quot;</span>), <span class="st">&quot;.fasta&quot;</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>)</span>
+<span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a><span class="fu">basename</span>(db_decoy_file)</span></code></pre></div>
+<pre><code>## [1] &quot;p1000_db1_example_d_20261125.fasta&quot;</code></pre>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="fu">write_fasta</span>(db_decoy, <span class="at">file =</span> db_decoy_file)</span></code></pre></div>
+</div>
+<div id="all-steps-in-one-call" class="section level2">
+<h2>All steps in one call</h2>
+<p><code>create_fgcz_fasta_db()</code> runs these steps, writes the file
+to <code>output_dir</code> and returns a summary.</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">create_fgcz_fasta_db</span>(</span>
+<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a>  database_dir,</span>
+<span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a>  <span class="at">contaminants =</span> <span class="fu">load_contaminants</span>(<span class="st">&quot;fgcz2021&quot;</span>),</span>
+<span id="cb25-4"><a href="#cb25-4" tabindex="-1"></a>  <span class="at">output_dir =</span> <span class="fu">tempdir</span>(),</span>
+<span id="cb25-5"><a href="#cb25-5" tabindex="-1"></a>  <span class="at">make_summary =</span> <span class="cn">FALSE</span></span>
+<span id="cb25-6"><a href="#cb25-6" tabindex="-1"></a>)</span>
+<span id="cb25-7"><a href="#cb25-7" tabindex="-1"></a><span class="fu">cat</span>(res<span class="sc">$</span>summary)</span></code></pre></div>
+<pre><code>## Database created with prozor 0.5.0
+##    database_dir : /private/var/folders/1v/ykbbqt_143g35h0h2w348jh40000gn/T/RtmpyFy3ne/Rinst19a35ea3e1f7/prozor/p1000_db1_example
+##    contaminants : 499 sequences
+##         rev_lab : REV_
+##      output_dir : /var/folders/1v/ykbbqt_143g35h0h2w348jh40000gn/T//Rtmp3J3YuX
+##      FASTA name : p1000_db1_example_d
+## FASTA file name : p1000_db1_example_d_20261125.fasta
+##      annotation : AA|p1000_db1_example|20180118 Example: Homo sapiens UniProt entries (Swiss-Prot and TrEMBL, with isoforms) matched by the peptides of extdata/IDResults.txt.gz
+##     n_sequences : 3143</code></pre>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a><span class="fu">unlink</span>(<span class="fu">c</span>(db_file, db_decoy_file, res<span class="sc">$</span>file_path))</span></code></pre></div>
 </div>
 </div>
 <div id="session-info" class="section level1">
 <h1>Session Info</h1>
-<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb36-1" title="1"><span class="kw">sessionInfo</span>()</a></code></pre></div>
-<pre><code>## R version 4.1.1 (2021-08-10)
-## Platform: x86_64-w64-mingw32/x64 (64-bit)
-## Running under: Windows 10 x64 (build 19044)
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<pre><code>## R version 4.6.2 (2026-10-29)
+## Platform: aarch64-apple-darwin23
+## Running under: macOS Golden Gate 27.2.1
 ## 
 ## Matrix products: default
+## BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+## LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
 ## 
 ## locale:
-## [1] LC_COLLATE=C                          
-## [2] LC_CTYPE=English_United States.1252   
-## [3] LC_MONETARY=English_United States.1252
-## [4] LC_NUMERIC=C                          
-## [5] LC_TIME=English_United States.1252    
+## [1] C/en_US.UTF-8/C/C/C/C
+## 
+## time zone: Europe/Zurich
+## tzcode source: internal
 ## 
 ## attached base packages:
 ## [1] stats     graphics  grDevices utils     datasets  methods   base     
 ## 
 ## other attached packages:
-## [1] prozor_0.3.1
+## [1] prozor_0.5.0
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] Rcpp_1.0.7            bslib_0.3.1           compiler_4.1.1       
-##  [4] pillar_1.6.4          jquerylib_0.1.4       tools_4.1.1          
-##  [7] digest_0.6.28         docopt_0.7.1          jsonlite_1.7.2       
-## [10] evaluate_0.14         lifecycle_1.0.1       tibble_3.1.4         
-## [13] lattice_0.20-44       AhoCorasickTrie_0.1.2 pkgconfig_2.0.3      
-## [16] rlang_0.4.11          Matrix_1.3-4          yaml_2.2.1           
-## [19] xfun_0.26             fastmap_1.1.0         stringr_1.4.0        
-## [22] knitr_1.36            sass_0.4.0            vctrs_0.3.8          
-## [25] hms_1.1.1             ade4_1.7-18           grid_4.1.1           
-## [28] R6_2.5.1              fansi_0.5.0           rmarkdown_2.11       
-## [31] tzdb_0.1.2            purrr_0.3.4           readr_2.0.1          
-## [34] seqinr_4.2-8          magrittr_2.0.1        htmltools_0.5.2      
-## [37] ellipsis_0.3.2        MASS_7.3-54           utf8_1.2.2           
-## [40] stringi_1.7.4         crayon_1.4.2</code></pre>
+##  [1] digest_0.6.39   R6_2.6.1        fastmap_1.2.0   xfun_0.62      
+##  [5] cachem_1.1.0    knitr_1.52      htmltools_0.5.9 rmarkdown_2.32 
+##  [9] lifecycle_1.0.5 cli_3.6.6       sass_0.5.0      jquerylib_0.1.4
+## [13] compiler_4.6.2  tools_4.6.2     evaluate_1.0.5  bslib_0.12.0   
+## [17] yaml_2.3.12     otel_0.3.0      rlang_1.3.0     jsonlite_2.0.0</code></pre>
 </div>
 
 
